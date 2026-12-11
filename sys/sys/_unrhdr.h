@@ -33,6 +33,8 @@
 
 struct mtx;
 
+typedef	TAILQ_HEAD(unrfr,unr) _unrfr_t;
+
 /* Header element for a unr number space. */
 
 struct unrhdr {
@@ -44,7 +46,7 @@ struct unrhdr {
 	u_int			first;	/* items in allocated from start */
 	u_int			last;	/* items free at end */
 	struct mtx		*mtx;
-	TAILQ_HEAD(unrfr,unr)	ppfree;	/* Items to be freed after mtx
+	_unrfr_t		ppfree;	/* Items to be freed after mtx
 					   lock dropped */
 };
 
